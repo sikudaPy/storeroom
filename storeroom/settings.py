@@ -32,7 +32,6 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'stockonhand',
-    'django_celery_results',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -129,18 +128,17 @@ MAILERS = {
 }
 
 BROKER_URL = 'redis://localhost:6379'
-CELERY_RESULT_BACKEND = 'django-db'
 # Celery Configuration Options
 CELERY_TIMEZONE = "Europe/Moscow"
 CELERY_TASK_TRACK_STARTED = True
 CELERY_TASK_TIME_LIMIT = 30 * 60
 
-from celery.schedules import crontab
-import stockonhand
+#from celery.schedules import crontab
+#import stockonhand
 
-CELERY_BEAT_SCHEDULE = {
-    "sample_task": {
-        "task": "stockonhand.tasks.sample_task",
-        "schedule": crontab(minute="*/1"),
-    },
-}
+# CELERY_BEAT_SCHEDULE = {
+#     "sample_task": {
+#         "task": "stockonhand.tasks.sample_task",
+#         "schedule": crontab(minute="*/1"),
+#     },
+# }
