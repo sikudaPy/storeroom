@@ -1,4 +1,5 @@
 #mono
-celery -A storeroom  worker --pool=solo -l info 
+celery -A storeroom  worker --pool=threads -l info 
 
 #--pool=threads
+#--pool=solo

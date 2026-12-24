@@ -1,9 +1,14 @@
-#from django.shortcuts import render
 from django.http import HttpResponse
 from .tasks import sample_task
+from storeroom.celery import debug_task, app
+from celery.result import AsyncResult
 
-# Create your views here.
 def test(request):
-    res = None
-    sample_task.delay()
-    return HttpResponse("All done-"+str(res))
+
+    #Debug request
+    idM = debug_task.delay()
+    resM = AsyncResult(idM, app)
+
+    id = sample_task.delay()
+    res = AsyncResult(id, app)
+    return HttpResponse("Processing..."+id.task_id+" status=")
