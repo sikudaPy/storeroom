@@ -7,8 +7,8 @@ def test(request):
 
     #Debug request
     idM = debug_task.delay()
-    resM = AsyncResult(idM, app)
+    resM = AsyncResult(idM.id)
 
     id = sample_task.delay()
-    res = AsyncResult(id, app)
+    res = AsyncResult(id.id)
     return HttpResponse("Processing..."+id.task_id+" status=")
