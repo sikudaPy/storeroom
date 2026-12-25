@@ -13,6 +13,6 @@ logger = get_task_logger(__name__)
 
 @shared_task()
 def sample_task():
-    sleep(1)
+    sleep(2)
     logger.info("The sample task just ran.")
     return 1

@@ -1,0 +1,22 @@
+<div id="idContext" class="container m-3"> 
+    {{ context }}
+</div>
+
+<script>
+var id_task = "{{ id_task }}";
+function updateData(id_task){
+    fetch('update/'+id_task)
+      .then(response => response.json())
+      .then(json => {
+        document.getElementById("idContext").innerHTML += json.text;
+
+        if( json.status == 'SUCCESS' && timerId){ 
+          clearInterval(timerId);   
+        }
+      });
+}
+
+//каждые секунду проверяем готовность
+let timerId = setInterval(() => updateData(id_task ), 1000);
+
+</script>
